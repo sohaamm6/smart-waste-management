@@ -1,0 +1,26 @@
+erDiagram
+ USERS ||--o{ COMPLAINTS : submits
+ USERS {
+   int id PK
+   string name
+   string email UK
+   string password_hash
+   string role
+   datetime created_at
+ }
+ COMPLAINTS {
+   int id PK
+   string tracking_code UK
+   int user_id FK
+   string title
+   string description
+   string waste_type
+   string location
+   string priority
+   string photo
+   string status
+   string assigned_worker
+   string admin_note
+   datetime created_at
+   datetime updated_at
+ }

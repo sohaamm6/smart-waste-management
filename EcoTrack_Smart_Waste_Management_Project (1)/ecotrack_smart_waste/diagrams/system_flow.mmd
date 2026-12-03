@@ -1,0 +1,14 @@
+flowchart TD
+ A([Start]) --> B{Logged in?}
+ B -- No --> C[Register / Login]
+ C --> D[Citizen Dashboard]
+ B -- Yes --> D
+ D --> E[Submit Waste Complaint]
+ E --> F[Validate Details and Optional Photo]
+ F --> G[Save Complaint in SQLite]
+ G --> H[Generate Tracking ID]
+ H --> I[Citizen Tracks Status]
+ I --> J[Admin Reviews Complaint]
+ J --> K[Assign Worker and Update Status]
+ K --> L[Mark Resolved]
+ L --> M([End])

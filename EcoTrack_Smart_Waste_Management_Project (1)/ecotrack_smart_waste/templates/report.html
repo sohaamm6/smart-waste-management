@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Report issue | EcoTrack{% endblock %}{% block content %}<div class="form-card"><h1>Report a waste issue</h1><p class="muted">Share clear details so the collection team can respond.</p><form method="post" enctype="multipart/form-data" class="gridform">
+<div class="wide"><label>Issue title</label><input name="title" placeholder="e.g. Overflowing garbage near bus stop" required maxlength="120"></div>
+<div><label>Waste type</label><select name="waste_type" required><option value="">Choose type</option>{% for t in ['Household','Plastic','Construction','Organic','Electronic','Other'] %}<option>{{ t }}</option>{% endfor %}</select></div>
+<div><label>Priority</label><select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+<div class="wide"><label>Exact location / landmark</label><input name="location" placeholder="Street, area, nearby landmark" required maxlength="200"></div>
+<div class="wide"><label>Description</label><textarea name="description" rows="4" required placeholder="Describe the issue..."></textarea></div>
+<div class="wide"><label>Photo (optional, JPG/PNG/WEBP, max 4 MB)</label><input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></div>
+<div class="wide"><button class="btn">Submit report</button></div></form></div>{% endblock %}
